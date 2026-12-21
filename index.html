@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>سكريبتات التصوير | أ/ السيد الشركسي</title>
+<meta name="theme-color" content="#14213D">
+<style>
+@font-face{font-family:"Alexandria";font-weight:900;font-display:swap;src:url(fonts/alexandria-arabic-900-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Alexandria";font-weight:900;font-display:swap;src:url(fonts/alexandria-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Alexandria";font-weight:700;font-display:swap;src:url(fonts/alexandria-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Alexandria";font-weight:700;font-display:swap;src:url(fonts/alexandria-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Cairo";font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Cairo";font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Cairo";font-weight:700;font-display:swap;src:url(fonts/cairo-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:"Cairo";font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Cairo";font-weight:900;font-display:swap;src:url(fonts/cairo-arabic-900-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+
+:root{
+  --navy:#14213D; --navy2:#1F3260; --gold:#E0A526; --gold2:#F6D27A;
+  --red:#C8372D; --green:#2E8B57; --paper:#F7F2E8; --card:#FFFDF8;
+  --ink:#1B2233; --muted:#6B7080; --line:#E6DDCB;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 "Cairo",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,.num,.chip,.tab{font-family:"Alexandria","Cairo",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,#2A447F 0%,transparent 60%),var(--navy);color:#fff;padding:54px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;color:var(--navy);background:var(--gold);font:700 14px "Alexandria";padding:5px 14px;border-radius:99px}
+.hero h1{font-size:clamp(38px,9vw,64px);line-height:1.15;margin:18px 0 6px;font-weight:900}
+.hero h1 span{color:var(--gold)}
+.hero p{margin:0;color:#C9D2E8;font-size:18px;max-width:560px}
+.stats{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 18px;min-width:110px}
+.stat b{display:block;font:900 30px/1.1 "Alexandria";color:var(--gold)}
+.stat small{color:#C9D2E8;font-size:14px}
+
+/* rules */
+.rules{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 10px;margin:-34px auto 0;position:relative;z-index:2;box-shadow:0 12px 30px -18px rgba(20,33,61,.35)}
+.rules h2{margin:0 0 8px;font-size:20px}
+.rules ol{margin:0;padding:0 22px 0 0;list-style:arabic-indic}
+.rules li{margin-bottom:10px}
+.rules li b{color:var(--navy2)}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(247,242,232,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:26px}
+.tabs .wrap{display:flex;gap:8px;padding-top:12px;padding-bottom:12px;overflow-x:auto}
+.tab{flex:0 0 auto;text-decoration:none;color:var(--navy);border:1.5px solid var(--navy);border-radius:99px;padding:7px 16px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.tab .pc{font:700 12px "Cairo";background:var(--navy);color:#fff;border-radius:99px;padding:0 8px}
+.tab.full .pc{background:var(--green)}
+
+/* stage */
+.stage{padding:34px 0 10px}
+.shead{display:flex;gap:16px;align-items:flex-start}
+.snum{flex:0 0 auto;width:64px;height:64px;border-radius:18px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:900 32px "Alexandria"}
+.shead h2{margin:2px 0 0;font-size:clamp(24px,5.5vw,32px);line-height:1.3}
+.shead p{margin:2px 0 0;color:var(--muted)}
+.where{display:inline-flex;gap:6px;align-items:center;margin-top:8px;background:#EFE6D3;border-radius:10px;padding:4px 12px;font-size:15px}
+.bar{height:8px;background:#E9E0CE;border-radius:99px;margin:18px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#4CB07A);border-radius:99px;transition:width .4s}
+.barlbl{font-size:14px;color:var(--muted)}
+.prep{background:#FFF6DC;border:1px dashed #E3C273;border-radius:14px;padding:14px 18px;margin:14px 0 6px}
+.prep h3{margin:0 0 6px;font-size:16px}
+.prep ul{margin:0;padding:0 18px 0 0}
+.prep li{font-size:16px}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:18px 0;overflow:hidden;box-shadow:0 8px 24px -20px rgba(20,33,61,.5);transition:opacity .3s}
+.card.done{opacity:.6}
+.ctop{display:flex;align-items:center;gap:12px;padding:16px 18px 0}
+.num{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}
+.ctitle{flex:1;min-width:0}
+.ctitle h3{margin:0;font-size:20px;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;background:#EEF1F8;color:var(--navy2)}
+.chip.k-حملة{background:var(--red);color:#fff}
+.chip.k-نصيحة{background:#E3F2E9;color:#1E6B42}
+.chip.k-رأي{background:#F3E8FB;color:#6B2C91}
+.chip.k-تجربة{background:#E6EEFF;color:#2547A8}
+.chip.k-خارجي{background:#FFF0D6;color:#8A5A00}
+.chip.k-تسويقي{background:#FFE5E2;color:#A3261C}
+.chk{flex:0 0 auto;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;color:var(--muted);user-select:none}
+.chk input{width:22px;height:22px;accent-color:var(--green)}
+.hook{margin:14px 18px 0;padding:14px 18px;background:var(--navy);color:#fff;border-radius:14px;font:700 clamp(19px,4.6vw,23px)/1.6 "Alexandria";position:relative}
+.hook small{display:block;font:700 12px "Cairo";color:var(--gold);letter-spacing:.3px;margin-bottom:2px}
+.body{padding:12px 18px 6px}
+.intro{color:var(--muted);margin:4px 0 10px;font-size:16px}
+.q{background:#F3E8FB;border-radius:12px;padding:10px 14px;margin:8px 0 12px;font-weight:700}
+.q small{display:block;font-weight:700;color:#6B2C91;font-size:12.5px}
+.lines{list-style:none;margin:0;padding:0;counter-reset:l}
+.lines li{counter-increment:l;position:relative;padding:8px 40px 8px 0;border-bottom:1px dashed var(--line);font-size:18px;line-height:1.8}
+.lines li:last-child{border-bottom:0}
+.lines li:before{content:counter(l);position:absolute;right:0;top:11px;width:28px;height:28px;border-radius:50%;background:#EFE6D3;color:var(--navy);font:700 14px/28px "Alexandria";text-align:center}
+.lines.pts li{font-size:17px}
+.blank{display:inline-block;border-bottom:2px dotted var(--red);color:var(--red);font-weight:700;padding:0 4px;margin:0 2px;font-size:.9em;line-height:1.4}
+.extra{padding:4px 18px 16px;display:grid;gap:8px}
+.box{border-radius:12px;padding:10px 14px;font-size:15.5px}
+.box b{display:block;font:700 13px "Alexandria";margin-bottom:2px}
+.box ul{margin:0;padding:0 18px 0 0}
+.box.shots{background:#F1F4FA}
+.box.shots b{color:var(--navy2)}
+.box.need{background:#FFF0EE;border-right:4px solid var(--red)}
+.box.need b{color:var(--red)}
+.box.note{background:#F4F8F1;border-right:4px solid var(--green)}
+.box.note b{color:var(--green)}
+details.edit{margin:0 18px 14px;border-top:1px solid var(--line);padding-top:8px;font-size:15px;color:var(--muted)}
+details.edit summary{cursor:pointer;font-weight:700;color:var(--navy2);list-style:none}
+details.edit summary::-webkit-details-marker{display:none}
+details.edit summary:before{content:"🎬 "}
+.actions{display:flex;gap:8px;padding:0 18px 18px}
+.btn{appearance:none;border:0;border-radius:12px;padding:11px 16px;font:700 15px "Alexandria";cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn.p{background:var(--gold);color:var(--navy)}
+.btn.p:active{transform:scale(.98)}
+
+.extraStage{background:var(--card);border:2px dashed var(--line);border-radius:var(--r);padding:16px 18px;margin:18px 0;color:var(--muted)}
+.extraStage b{color:var(--ink);font-family:"Alexandria"}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:40px 0 60px}
+
+/* prompter */
+.pr{position:fixed;inset:0;background:#0B1224;color:#fff;z-index:100;display:none;flex-direction:column}
+.pr.on{display:flex}
+.prtop{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;color:#9AA6C4;font:700 15px "Alexandria"}
+.prtop button{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:700 15px "Alexandria";cursor:pointer}
+.prtext{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 28px;text-align:center;font:700 clamp(30px,7.5vw,60px)/1.55 "Alexandria"}
+.prtext .blank{border-color:var(--gold);color:var(--gold)}
+.prnav{display:flex;gap:12px;padding:18px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.prnav button{flex:1;border:0;border-radius:16px;padding:18px;font:900 20px "Alexandria";cursor:pointer}
+.prnav .nx{background:var(--gold);color:var(--navy)}
+.prnav .pv{background:rgba(255,255,255,.1);color:#fff;flex:.5}
+.prdots{display:flex;gap:6px;justify-content:center;padding-bottom:6px}
+.prdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.prdots i.on{background:var(--gold)}
+
+@media (max-width:520px){
+  body{font-size:16.5px}
+  .ctop{flex-wrap:wrap}
+  .chk{order:3;width:100%;padding-top:4px}
+}
+@media print{
+  .tabs,.actions,.chk,.pr{display:none!important}
+  .hero{padding:20px 0;background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card{break-inside:avoid;box-shadow:none}
+  details.edit{display:none}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">خطة التصوير</span>
+    <h1>سكريبتات<br><span>أ/ السيد الشركسي</span></h1>
+    <p>كل الفيديوهات اللي هتصوّرها بنفسك، من أول الحملة لآخر خروجة، مقسّمة على ٣ مراحل.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="rules">
+    <h2>قبل ما تبدأ يا أستاذ</h2>
+    <ol>
+      <li><b>المكتوب اتجاه، مش حفظ.</b> قول الفكرة بكلامك انت، ده أهم من الكلمة بالظبط.</li>
+      <li><b>أول جملة هي الأهم.</b> قولها وانت بتبص في الكاميرا، بصوت واضح، وبعدها خد نفَس.</li>
+      <li><b>لو غلطت، ماتقفش.</b> ابدأ الجملة من أولها، ومصعب هيقص.</li>
+      <li><b>الكلام اللي بالأحمر</b> <span class="blank">زي ده</span> بيتملي يوم التصوير (رقم بنقيسه أو حاجة انت بتختارها).</li>
+      <li><b>زرار «اقرا وانت بتصوّر»</b> بيكبّر الكلام جملة جملة، تقرا منه قبل كل تيك.</li>
+    </ol>
+  </section>
+</div>
+
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap" id="main"></main>
+
+<footer>اتعملت لـ أ/ السيد الشركسي، من مصعب</footer>
+
+<div class="pr" id="pr" role="dialog" aria-modal="true">
+  <div class="prtop"><span id="prTitle"></span><button id="prClose">قفل ✕</button></div>
+  <div class="prtext" id="prText"></div>
+  <div class="prdots" id="prDots"></div>
+  <div class="prnav"><button class="pv" id="prPrev">→</button><button class="nx" id="prNext">اللي بعده</button></div>
+</div>
+
+<script>
+// All videos dad films himself, split into 3 shoot stages.
+// ⟨...⟩ = a blank filled on the day (number measured or picked by dad).
+window.STAGES = [
+  {
+    n: 1,
+    title: "البيت + خروجة الكورنيش",
+    sub: "الحملة الأول، وبعدها ٥ نصايح، وبعدها خروجة القلعة والمكتبة",
+    where: "الباب، السفرة، الكنبة، وبعدين الكورنيش",
+    prep: [
+      "المايك اللاسلكي على الصدر، ومشحون هو والموبايل",
+      "قميصين أو تلاتة: غيّر كل نصيحتين",
+      "الموبايل واقف عمودي، على مستوى العين، ومتر ونص بعيد",
+      "النور جاي من الشباك أو اللمبة على وشّك، مش من ورا",
+      "للخروجة: شريط قياس ١٠ متر، والموبايل عليه تطبيق قياس الزاوية، وورقة وقلم عريض",
+    ],
+  },
+  {
+    n: 2,
+    title: "البيت (مكان تاني) + العمارة",
+    sub: "٦ نصايح، وتجربة ميزان الشركسي، والأسانسير، والفيديو التسويقي",
+    where: "مكتب أو أوضة أو البلكونة نهارًا، وأسانسير العمارة",
+    prep: [
+      "مكان غير المرة الأولى عشان الصفحة ما تبقاش شكل واحد",
+      "سؤال الميزان مطبوع على ورقة كبيرة",
+      "سبورة صغيرة أو كشكول وقلم عريض للأسانسير",
+      "نصايح الرأي (٣) من غير تحضير: مصعب يسأل وانت ترد",
+    ],
+  },
+  {
+    n: 3,
+    title: "جولة برّه",
+    sub: "كوبري ستانلي، وعمود السواري، والبيتزا، والترام",
+    where: "إسكندرية، في يوم واحد لو ينفع",
+    prep: [
+      "تصريح عمود السواري قبلها",
+      "محل البيتزا موافق، ونعرف المقاسات والأسعار",
+      "مراية صغيرة وشريط قياس",
+      "نتأكد من معلومة الترام قبل ما تتقال",
+    ],
+  },
+];
+
+window.VIDEOS = [
+  // ---------------- Stage 1 ----------------
+  {
+    stage: 1, kind: "حملة", title: "إعلان الباب", dur: "١٥–٢٠ ثانية",
+    place: "باب حقيقي في الشقة (أوضة أو الباب الرئيسي)",
+    hook: "٤ أبواب.. وهنقفلهم.",
+    intro: "مفيش تمثيل. كل لقطة: تفتح الباب، تبص للكاميرا، تقول الجملة، وتقفل. الإيقاع كله في الفتح والقفل.",
+    lines: [
+      "(تفتح) «البحتة كلها.. في ٨ حصص.» (تقفل)",
+      "(تفتح) «جبر.. وهندسة فراغية.» (تقفل)",
+      "(تفتح) «تفاضل.. وتكامل.» (تقفل)",
+      "(تفتح) «أول حصة السبت ٢ يناير.» (تقفل)",
+      "(تفتح، وتبتسم) «٤ أبواب.. وهنقفلهم.» (تقفل جامد)",
+    ],
+    shots: [
+      "كل جملة لقطة لوحدها، ومرتين على الأقل",
+      "لقطة الباب بيتفتح وبيتقفل من غير كلام (٣ مرات)",
+      "لقطة قريبة على الإيد وهي بتمسك أُكرة الباب",
+    ],
+    edit: "الموشن: ٤ أبواب عليها أسماء الفروع بتتقفل واحد ورا التاني، وفي الآخر الاسم ورقم الحجز 01205009564.",
+    note: "لو عندك كلمتين أحلى من «وهنقفلهم» قولهم، المهم تبقى جملة قصيرة.",
+  },
+  {
+    stage: 1, kind: "حملة", title: "حجج الطلبة", dur: "٣٠–٤٠ ثانية",
+    place: "السفرة",
+    hook: "«التكامل ده مش هييجي».. متأكد؟",
+    intro: "مصعب يقرا الحجة من ورا الكاميرا (هتظهر مكتوبة على الشاشة)، وانت ترد بجملة واحدة هادية وانت بتبص للكاميرا. الردود دي اقتراح، قولها بكلامك.",
+    lines: [
+      "الحجة: «التكامل ده مش هييجي.» ← ردك: «اللي مش مضمون هو الحظ.. مش التكامل.»",
+      "الحجة: «لسه بدري.» ← ردك: «بدري؟ ده بالظبط الوقت اللي بيفرق.»",
+      "الحجة: «هذاكر من الملخصات.» ← ردك: «الملخص بيفكّرك.. مابيفهّمكش.»",
+      "الختام: «مراجعة البحتة كلها.. ٨ حصص. أول حصة السبت ٢ يناير.»",
+    ],
+    shots: [
+      "كل رد ٣ مرات: جدّي، وبابتسامة، وبنظرة من فوق النضارة لو بتلبسها",
+      "سكوت ٣ ثواني بعد كل رد (مصعب بيحط عليه مؤثر الشطب)",
+    ],
+    edit: "الحجة تظهر مكتوبة بخط الطالب، وبعد الرد تتشطب بمؤثر صوتي، وفي الآخر الرقم.",
+    note: "مفيش وعد بدرجات، ولا سعر، ولا «آخر أماكن».",
+  },
+  {
+    stage: 1, kind: "نصيحة", title: "بتفهم في الحصة وبتنسى", dur: "٣٠–٤٥ ثانية",
+    place: "الكنبة",
+    hook: "بتفهم في الحصة.. وأول ما تمسك القلم تنسى؟",
+    lines: [
+      "«ده طبيعي جدًا.»",
+      "«الفهم إنك تشوفني وأنا بحل. الحل إنك تعمل ده بإيدك. ودول حاجتين مختلفين.»",
+      "«علشان كده بعد كل حصة، في نفس اليوم، حل ٣ مسائل لوحدك، من غير ما تبص على الحل.»",
+      "«لو وقفت في واحدة، دي بالظبط الحتة اللي محتاج تسأل فيها.»",
+      "«الفهم في الحصة.. والحل في البيت.»",
+    ],
+    edit: "على الشاشة: «فهم ≠ حل»، وبعدين ٣ مسائل بتتعلّم ✓.",
+  },
+  {
+    stage: 1, kind: "نصيحة", title: "البيت ٩ والامتحان ٦", dur: "٣٠–٤٥ ثانية",
+    place: "الكنبة",
+    hook: "في البيت بتجيب ٩.. وفي الامتحان ٦؟",
+    lines: [
+      "«غالبًا انت مش ناسي. انت متعوّد تحل براحتك.»",
+      "«في البيت مفيش وقت.. وفي الامتحان فيه.»",
+      "«فمرة كل أسبوع، اقعد قدام ورقة امتحان، وشغّل عدّاد على الموبايل بنفس وقت الامتحان.»",
+      "«وحل من غير ما تقوم، ولا تبص في الكتاب.»",
+      "«أول مرة هتتضايق.. وده المطلوب.»",
+      "«درّب نفسك على الوقت.. مش على المسألة بس.»",
+    ],
+    edit: "على الشاشة: ٩ و٦ جنب بعض، وبعدين عدّاد بينزل.",
+  },
+  {
+    stage: 1, kind: "نصيحة", title: "بيذاكر ولا بيتدرّب", dur: "٣٠–٤٠ ثانية",
+    place: "الكنبة (زاوية تانية)",
+    hook: "فيه طالب بيذاكر.. وطالب بيتدرّب.",
+    lines: [
+      "«الأولاني بيقرا الدرس ويقول: فهمت.»",
+      "«التاني بيقفل الكتاب.. ويحل.»",
+      "«الرياضة زي العوم. عمرك ما هتتعلمه وانت بتتفرج.»",
+      "«خلّي أغلب وقت مذاكرتك حل، وارجع للشرح بس لما تقف.»",
+      "«ماتذاكرش رياضة.. اتدرّب عليها.»",
+    ],
+    edit: "الشاشة تتقسم نصين: طالب بيقرا، وطالب بيحل.",
+  },
+  {
+    stage: 1, kind: "نصيحة", title: "ابدأ باللي بتأجّله", dur: "٣٠–٤٠ ثانية",
+    place: "الكنبة (زاوية تانية)",
+    hook: "فيه باب في المنهج بتأجّله من أول السنة؟",
+    lines: [
+      "«كل يوم بتقول: أبدأ بالسهل وأسخّن.»",
+      "«والصعب يفضل متأجّل.. لحد ما الامتحان يقرّب.»",
+      "«اعكسها. أول نص ساعة في مذاكرتك تبقى للباب اللي بتهرب منه، ودماغك لسه فايقة.»",
+      "«وبعدها كمّل باللي بتحبه.»",
+      "«اللي بتأجّله.. بيكبر.»",
+    ],
+    edit: "على الشاشة: قايمة أبواب، والباب الصعب بيتنقل من آخرها لأولها.",
+  },
+  {
+    stage: 1, kind: "رأي", title: "جيل الموبايل فاشل؟", dur: "٣٠–٤٥ ثانية",
+    place: "الكنبة",
+    hook: "جيل الموبايل.. فاشل؟",
+    interview: true,
+    intro: "ده رأيك انت، من غير تحضير. مصعب يسألك من ورا الكاميرا وانت ترد وانت بتبص له.",
+    question: "«يا أستاذ، فيه ناس بتقول جيل الموبايل ده جيل فاشل. انت شايف إيه؟»",
+    lines: [
+      "ابدأ بالسؤال نفسه وانت بتبص للكاميرا: «جيل الموبايل فاشل؟»",
+      "قول رأيك بصراحة، حتى لو مختلف",
+      "لو عندك موقف حصل قدامك مع طالب احكيه (من غير اسمه)",
+      "اقفل بجملة واحدة تلخّص رأيك",
+    ],
+    note: "صوّرها ٢ أو ٣ مرات، ومصعب يختار أحسن ٤٠ ثانية.",
+  },
+  {
+    stage: 1, kind: "خارجي", title: "قلعة قايتباي بالمثلثات", dur: "٤٥–٦٠ ثانية",
+    place: "قدام القلعة، من الساحة اللي برّه",
+    hook: "القلعة دي ارتفاعها قد إيه؟ هقيسها بمثلث.. من غير ما أطلع.",
+    lines: [
+      "«أنا واقف على بُعد ⟨المسافة⟩ متر من السور.» (شريط القياس في الكادر)",
+      "«بالموبايل هقيس الزاوية لحد قمة البرج.. ⟨الزاوية⟩ درجة.»",
+      "«ده مثلث قايم الزاوية: المجاور هو المسافة، والمقابل هو الارتفاع.»",
+      "«ظا الزاوية = المقابل ÷ المجاور. يبقى الارتفاع = المسافة × ظا الزاوية.»",
+      "«⟨المسافة⟩ × ظا ⟨الزاوية⟩ = ⟨الناتج⟩.. وأزوّد طولي لحد عيني ⟨طولك⟩.»",
+      "«يعني القلعة حوالي ⟨الارتفاع⟩ متر.»",
+      "«حساب المثلثات اللي بتذاكره.. بيقيس قلعة.»",
+    ],
+    shots: [
+      "لقطة واسعة للقلعة والبحر من غير كلام",
+      "لقطة قريبة على شاشة الموبايل وهو بيقيس الزاوية",
+      "لقطة للورقة وانت بتكتب الحسبة",
+    ],
+    edit: "خطوط المثلث تترسم فوق القلعة، والأرقام تطلع على الضلعين.",
+    need: "نحسب الأرقام في المكان ونراجعها قبل ما تتقال. التصوير من الساحة العامة برّه؛ جوه محتاج إذن.",
+  },
+  {
+    stage: 1, kind: "خارجي", title: "سطح مكتبة إسكندرية مايل بكام؟", dur: "٤٥–٦٠ ثانية",
+    place: "قدام المكتبة، من الرصيف العام",
+    hook: "سقف مكتبة إسكندرية مايل.. بس مايل بكام درجة؟",
+    lines: [
+      "«بصوا السقف: بيبتدي واطي من هنا.. ويعلى ناحية هنا.»",
+      "«ده بالظبط مثلث: فرق الارتفاع، وطول السقف، والزاوية اللي بينهم.»",
+      "«لو فرق الارتفاع ⟨الفرق⟩ متر، وطول السقف على الأرض ⟨الطول⟩ متر..»",
+      "«يبقى ظا الزاوية = ⟨الفرق⟩ ÷ ⟨الطول⟩.. والزاوية حوالي ⟨الزاوية⟩ درجة.»",
+      "«تفتكروا قرّبنا؟ اكتبوا تخمينكم في الكومنتات.»",
+    ],
+    shots: [
+      "لقطة جانبية للسقف كله عشان نرسم عليها",
+      "لقطة ليك وانت بتشاور على أوطى نقطة وأعلى نقطة",
+    ],
+    edit: "مصعب يرسم المثلث على لقطة السقف، والزاوية تتلوّن.",
+    need: "الأرقام تتحسب من اللقطة أو من مصدر موثوق، ومصعب يتأكد منها قبل النشر.",
+  },
+
+  // ---------------- Stage 2 ----------------
+  {
+    stage: 2, kind: "نصيحة", title: "لو درجات ابنك نزلت", for: "للأهالي", dur: "٣٠–٤٥ ثانية",
+    place: "المكتب أو الأوضة",
+    hook: "ابنك جاب درجة وحشة؟ استنى قبل ما تتكلم.",
+    lines: [
+      "«أول ٢٤ ساعة، ماتزعقش. هو أصلًا زعلان.»",
+      "«بعدها اقعد معاه، وهاتوا الورقة، وبصّوا عليها سوا.»",
+      "«الغلط ده كان علشان مش فاهم؟ ولا سها؟ ولا الوقت خلص؟»",
+      "«كل واحدة فيهم ليها حل مختلف.. والزعيق مابيصلّحش ولا واحدة.»",
+      "«اعرف الغلطة الأول.. وبعدين اتكلم.»",
+    ],
+    edit: "على الشاشة ٣ كروت: فهم، سهو، وقت.",
+  },
+  {
+    stage: 2, kind: "نصيحة", title: "الحسابات البسيطة بإيدك", dur: "٣٠–٤٠ ثانية",
+    place: "المكتب، وقدامك آلة حاسبة",
+    hook: "٧ في ٨ بكام؟ لو إيدك راحت على الآلة.. كمّل الفيديو.",
+    lines: [
+      "«مش عيب تستخدم الآلة. بس مش في كل خطوة.»",
+      "«لما تفتحها في الحسابات البسيطة بتضيّع وقت، وممكن تدوس رقم غلط ومتاخدش بالك.»",
+      "«اعمل الحسابات البسيطة بإيدك وانت بتذاكر، وسيب الآلة للي محتاجها فعلًا.»",
+      "«إيدك أسرع مما انت فاكر.»",
+    ],
+    shots: ["لقطة قريبة: الآلة بتتزق على جنب بإيدك"],
+    edit: "عدّاد صغير: الحل بالآلة ضد الحل بالإيد.",
+  },
+  {
+    stage: 2, kind: "نصيحة", title: "مكان المذاكرة", for: "للأهالي", dur: "٣٠–٤٠ ثانية",
+    place: "ركن مذاكرة حقيقي في الشقة",
+    hook: "أرخص حاجة ممكن تفرق في مذاكرة ابنك.. مش درس.",
+    lines: [
+      "«مكان.»",
+      "«ترابيزة ثابتة، كل يوم نفس المكان. نور كويس، وبعيد عن التلفزيون والصالة.»",
+      "«لما المكان يبقى ثابت، دماغه بتتعود إن ده وقت شغل.»",
+      "«مش محتاج أوضة لوحده.. محتاج ركن هادي.»",
+      "«ركن هادي، ونور كويس. ابدأوا النهارده.»",
+    ],
+    shots: ["لقطة للركن فاضي، ولقطة بعد ما النور اتظبط"],
+  },
+  {
+    stage: 2, kind: "نصيحة", title: "النتيجة قدام الناس", for: "للأهالي", dur: "٣٠–٤٠ ثانية",
+    place: "الصالة",
+    hook: "الضيوف قاعدين.. وحد سأل: ابنك جاب كام؟",
+    lines: [
+      "«ردّك في اللحظة دي ابنك هيفتكره.»",
+      "«لو نجاحه اتعرض قدام الناس، أو غلطه اتقال قدام الناس.. الاتنين بيضغطوا عليه.»",
+      "«النتيجة دي بينك وبينه. اتكلموا فيها لوحدكم.»",
+      "«واللي يسأل قوله: الحمد لله، بيجتهد.»",
+      "«ماتحرجوش ابنكم.. حتى لو بتفتخروا بيه.»",
+    ],
+  },
+  {
+    stage: 2, kind: "رأي", title: "ابنك مش كسلان", for: "للأهالي", dur: "٣٠–٤٥ ثانية",
+    place: "المكتب أو الأوضة",
+    hook: "ابنك مش كسلان.",
+    interview: true,
+    intro: "رأيك من غير تحضير. مصعب يسأل وانت ترد.",
+    question: "«يا أستاذ، أهالي كتير بيقولوا: ابني كسلان ومابيذاكرش. انت شايف إيه؟»",
+    lines: [
+      "ابدأ بالجملة دي للكاميرا: «ابنك مش كسلان.»",
+      "اللي شفته: الطالب اللي «مش بيذاكر» غالبًا تايه مش عارف يبدأ منين، أو خايف يجرب ويغلط",
+      "الأب يعمل إيه: يسأله «انت واقف فين؟» بدل «ليه مابتذاكرش؟»",
+      "اقفل بجملة واحدة للأهالي",
+    ],
+  },
+  {
+    stage: 2, kind: "رأي", title: "أنا مدرس.. والدرس لوحده مش كفاية", dur: "٣٠–٤٥ ثانية",
+    place: "المكتب أو الأوضة",
+    hook: "أنا مدرس.. وهقولك إن الدرس لوحده مش كفاية.",
+    interview: true,
+    intro: "رأيك من غير تحضير. مصعب يسأل وانت ترد.",
+    question: "«انت مدرس.. يعني مش المفروض تقول إن الدرس كفاية؟»",
+    lines: [
+      "ابدأ بالجملة دي للكاميرا: «أنا مدرس.. وهقولك إن الدرس لوحده مش كفاية.»",
+      "الفكرة: الدرس بيوريك الطريق، وانت اللي بتمشيه",
+      "الساعة في الحصة محتاجة مذاكرة بعدها في نفس اليوم",
+      "اقفل بجملة: الدرس مش بديل للمذاكرة",
+    ],
+  },
+  {
+    stage: 2, kind: "تجربة", title: "ميزان الشركسي", dur: "٤٥–٦٠ ثانية",
+    place: "المكتب، والسؤال مطبوع في إيدك",
+    hook: "السؤال ده.. أدّيه كام من ١٠؟",
+    intro: "حلقة تجريبية. انت بتختار سؤال امتحان من اللي في المذكرة، وتقيّم صعوبته من ١٠، وتقول الفخ اللي فيه.",
+    lines: [
+      "«السؤال ده.. أدّيه كام من ١٠؟» (ترفع الورقة للكاميرا)",
+      "«⟨تقرا السؤال⟩»",
+      "«الصعوبة: ⟨من ١٠⟩.»",
+      "«ليه؟ عشان ⟨الفخ اللي في السؤال⟩.»",
+      "«أول خطوة تبدأ بيها: ⟨الخطوة⟩.»",
+      "«وانت.. كنت هتدّيه كام؟ اكتب في الكومنتات.»",
+    ],
+    edit: "ميزان على الشاشة بيتحرك لحد الرقم اللي قلته.",
+    need: "انت تختار السؤال. ولو هنقول السؤال جه سنة كام، لازم نكون متأكدين.",
+  },
+  {
+    stage: 2, kind: "تجربة", title: "الأسانسير", dur: "٤٥–٦٠ ثانية",
+    place: "أسانسير العمارة",
+    hook: "الأسانسير طالع ٥ أدوار.. وأنا هحل المسألة دي بطريقتين.",
+    intro: "سباق: نفس المسألة بطريقتين، كل طريقة في طلعة. الطويلة الأسانسير بيوصل قبلها، والقصيرة بتخلص قبل الباب ما يفتح. المسألة دي اقتراح، غيّرها لو عندك أحسن.",
+    lines: [
+      "«اشتق: (٢س + ١)³»",
+      "الطلعة الأولى، فك القوس: «٨س³ + ١٢س² + ٦س + ١.. والمشتقة ٢٤س² + ٢٤س + ٦» (الباب يفتح وانت لسه بتكتب)",
+      "الطلعة التانية، قاعدة السلسلة: «٣(٢س + ١)² × ٢ = ٦(٢س + ١)²» (تخلص وتستنى الباب)",
+      "«الاتنين نفس الإجابة. بس واحدة فيهم بتوفّرلك وقت في الامتحان.»",
+    ],
+    shots: [
+      "لقطة لشاشة الأدوار وهي بتعدّ",
+      "لقطة الباب بيفتح في الطلعتين",
+    ],
+    edit: "عدّاد أدوار في الركن، والشاشة تتقسم في الآخر بين الطريقتين.",
+    need: "اتأكد إن الأسانسير فاضي ومحدش هيدخل، وإن الجيران موافقين.",
+  },
+  {
+    stage: 2, kind: "تسويقي", title: "تعالى أقولك ليه تاخد معايا", dur: "٣٠–٤٠ ثانية",
+    place: "المكتب",
+    hook: "تعالى أقولك ليه تاخد معايا.",
+    intro: "مسودة كوميدي خفيف. مصعب لسه بيفكر فيه، فممكن يتغير.",
+    lines: [
+      "«أولًا: عشان هتفهم ليه بنشتق.. مش بس إزاي.»",
+      "«تانيًا: عشان أنا مابزعقش.. إلا لما حد يقول: التكامل مش هييجي.»",
+      "«تالتًا: عشان مفيش سؤال غبي في حصتي.»",
+      "«والرابعة.. مش هقولهالك. تعالى وشوفها بنفسك.»",
+    ],
+    edit: "كل سبب رقم كبير على الشاشة، وفي الآخر الرقم.",
+    note: "مفيش وعود بدرجات ولا مقارنة بمدرسين تانيين.",
+  },
+
+  // ---------------- Stage 3 ----------------
+  {
+    stage: 3, kind: "خارجي", title: "معادلة كوبري ستانلي", dur: "٤٥–٦٠ ثانية",
+    place: "الكورنيش، قدام الكوبري",
+    hook: "كوبري ستانلي ده.. معادلة.",
+    lines: [
+      "«بصوا القوس ده.» (تشاور عليه)",
+      "«لو حطينا محاور على الصورة: البداية هنا، والقمة هنا، والنهاية هنا..»",
+      "«نقدر نكتب معادلة للقوس ده.. زي ما بنعمل بالظبط في الحصة.»",
+      "«⟨المعادلة اللي هتطلع من الصورة⟩»",
+      "«كل منحنى حواليك.. ليه معادلة.»",
+    ],
+    shots: [
+      "لقطة واسعة للكوبري ثابتة من غير حركة (مصعب بيرسم عليها)",
+      "لقطة ليك جنب الكوبري وانت بتشاور",
+    ],
+    edit: "مونتاج تقيل: المحاور والمنحنى يترسموا فوق القوس.",
+    need: "المعادلة نطلعها من الصورة قبل التصوير، وانت تراجعها.",
+  },
+  {
+    stage: 3, kind: "خارجي", title: "مراية بـ٢٠ جنيه تقيس عمود السواري", dur: "٤٥–٦٠ ثانية",
+    place: "منطقة عمود السواري",
+    hook: "مراية بـ٢٠ جنيه.. هتقيس عمود السواري.",
+    lines: [
+      "«هحط المراية على الأرض، وأرجع لورا لحد ما أشوف قمة العمود في نص المراية.»",
+      "«زاوية السقوط بتساوي زاوية الانعكاس.. يبقى عندي مثلثين متشابهين.»",
+      "«طولي لحد عيني ⟨طولك⟩. بُعدي عن المراية ⟨المسافة ١⟩. وبُعد المراية عن العمود ⟨المسافة ٢⟩.»",
+      "«الارتفاع = طولي × بُعد العمود ÷ بُعدي.. يعني حوالي ⟨الارتفاع⟩ متر.»",
+      "«مراية بـ٢٠ جنيه.. وشوية هندسة.»",
+    ],
+    shots: [
+      "لقطة قريبة على المراية والعمود باين جواها",
+      "لقطة لشريط القياس على الأرض",
+    ],
+    edit: "مثلثين يترسموا ويتلوّنوا بنفس اللون عشان يبان إنهم متشابهين.",
+    need: "تصريح تصوير. ولو هنقارن برقم العمود الحقيقي، مصعب يجيبه من مصدر موثوق.",
+  },
+  {
+    stage: 3, kind: "خارجي", title: "بيتزا لارج ولا اتنين وسط؟", dur: "٤٥–٦٠ ثانية",
+    place: "محل بيتزا موافق",
+    hook: "بيتزا لارج.. ولا اتنين وسط؟ الرياضة هتقولك.",
+    lines: [
+      "«اللارج قطرها ⟨قطر اللارج⟩ سم، والوسط ⟨قطر الوسط⟩ سم.»",
+      "«مساحة الدايرة = ط نق².»",
+      "«اللارج: ط × ⟨نق اللارج⟩² = ⟨المساحة⟩ سم².»",
+      "«الاتنين وسط: ٢ × ط × ⟨نق الوسط⟩² = ⟨المساحة⟩ سم².»",
+      "«واللارج بـ⟨سعر⟩، والاتنين وسط بـ⟨سعر⟩.. يبقى الأوفر ⟨النتيجة⟩.»",
+      "«الرياضة.. بتوفّرلك فلوس.»",
+    ],
+    shots: [
+      "لقطة قياس القطر بالمسطرة على البيتزا",
+      "لقطة من فوق للعلب جنب بعض",
+    ],
+    edit: "دواير تتلوّن على البيتزا، والأرقام تقارن جنب بعض.",
+    need: "المحل موافق، والمقاسات والأسعار حقيقية ومقاسة في نفس اليوم. النتيجة ممكن تطلع عكس المتوقع، وده أحلى.",
+  },
+  {
+    stage: 3, kind: "خارجي", title: "الترام الأزرق", dur: "٣٠–٤٥ ثانية",
+    place: "محطة ترام",
+    hook: "⟨الهوك بعد ما نتأكد من المعلومة⟩",
+    intro: "الفكرة لسه مش متحددة. مصعب قال إن الترام اتشال، فلازم نتأكد قبل ما أي حاجة تتقال على الكاميرا.",
+    lines: [
+      "اقتراح: مسألة سرعة بسيطة (المسافة ÷ الزمن) بين محطتين، لو الترام لسه شغال",
+      "أو: فيديو وداع للترام بحسبة بسيطة، لو اتأكدنا إنه اتشال",
+    ],
+    need: "نتأكد من حال الترام الأول، وبعدين نكتب السكريبت.",
+  },
+];
+
+window.EXTRA = {
+  title: "المحقق (لو اتقرر)",
+  text: "أنيميشن، وانت بتدّي الأفكار (الغلطات) وصوتك. لو قررنا تصوّرها بوشك هتتضاف هنا.",
+};
+</script>
+<script>
+(function(){
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\d/g,function(d){return AR[d];});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function fmt(s){return esc(s).replace(/⟨([^⟩]*)⟩/g,'<span class="blank">$1</span>');}
+  var KEY = "sharkasy-scripts-done";
+  var done = {};
+  try{done = JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}}
+
+  var V = window.VIDEOS, S = window.STAGES;
+  V.forEach(function(v,i){v.id="v"+(i+1); v.n=i+1;});
+
+  // stats
+  var outdoor = V.filter(function(v){return v.kind==="خارجي";}).length;
+  var tips = V.filter(function(v){return v.kind==="نصيحة"||v.kind==="رأي";}).length;
+  document.getElementById("stats").innerHTML =
+    [[V.length,"فيديو"],[S.length,"مراحل"],[tips,"نصيحة"],[outdoor,"تصوير برّه"]]
+    .map(function(s){return '<div class="stat"><b>'+ar(s[0])+'</b><small>'+s[1]+'</small></div>';}).join("");
+
+  var main = document.getElementById("main"), tabs = document.getElementById("tabs");
+  var html = "", th = "";
+  S.forEach(function(st){
+    var vs = V.filter(function(v){return v.stage===st.n;});
+    th += '<a class="tab" href="#s'+st.n+'" data-s="'+st.n+'">المرحلة '+ar(st.n)+' <span class="pc" id="pc'+st.n+'"></span></a>';
+    html += '<section class="stage" id="s'+st.n+'">'+
+      '<div class="shead"><div class="snum">'+ar(st.n)+'</div><div>'+
+      '<h2>'+esc(st.title)+'</h2><p>'+esc(st.sub)+'</p>'+
+      '<span class="where">📍 '+esc(st.where)+'</span></div></div>'+
+      '<div class="bar"><i id="bar'+st.n+'"></i></div><div class="barlbl" id="bl'+st.n+'"></div>'+
+      '<div class="prep"><h3>جهّز قبلها</h3><ul>'+st.prep.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")+'</ul></div>';
+    vs.forEach(function(v){ html += card(v); });
+    if(st.n===S.length && window.EXTRA){
+      html += '<div class="extraStage"><b>'+esc(window.EXTRA.title)+'</b><br>'+esc(window.EXTRA.text)+'</div>';
+    }
+    html += '</section>';
+  });
+  tabs.innerHTML = th; main.innerHTML = html;
+
+  function card(v){
+    var meta = '<span class="chip k-'+v.kind+'">'+esc(v.kind)+'</span>'+
+      (v.for?'<span class="chip">'+esc(v.for)+'</span>':'')+
+      '<span class="chip">⏱ '+esc(v.dur)+'</span>'+
+      '<span class="chip">📍 '+esc(v.place)+'</span>';
+    var s = '<article class="card'+(done[v.id]?' done':'')+'" id="'+v.id+'">'+
+      '<div class="ctop"><div class="num">'+ar(v.n)+'</div>'+
+      '<div class="ctitle"><h3>'+esc(v.title)+'</h3><div class="meta">'+meta+'</div></div>'+
+      '<label class="chk"><input type="checkbox" data-id="'+v.id+'"'+(done[v.id]?' checked':'')+'> اتصوّر</label></div>'+
+      '<div class="hook"><small>'+(v.interview?'أول جملة':'الهوك: أول جملة')+'</small>'+fmt(v.hook)+'</div>'+
+      '<div class="body">';
+    if(v.intro) s += '<p class="intro">'+fmt(v.intro)+'</p>';
+    if(v.question) s += '<div class="q"><small>مصعب يسألك</small>'+fmt(v.question)+'</div>';
+    s += '<ol class="lines'+(v.interview?' pts':'')+'">'+v.lines.map(function(l){return "<li>"+fmt(l)+"</li>";}).join("")+'</ol></div>';
+    var ex = "";
+    if(v.shots) ex += '<div class="box shots"><b>لقطات زيادة</b><ul>'+v.shots.map(function(x){return "<li>"+fmt(x)+"</li>";}).join("")+'</ul></div>';
+    if(v.need) ex += '<div class="box need"><b>لازم قبل التصوير</b>'+fmt(v.need)+'</div>';
+    if(v.note) ex += '<div class="box note"><b>خد بالك</b>'+fmt(v.note)+'</div>';
+    if(ex) s += '<div class="extra">'+ex+'</div>';
+    if(v.edit) s += '<details class="edit"><summary>في المونتاج (لمصعب)</summary>'+fmt(v.edit)+'</details>';
+    s += '<div class="actions"><button class="btn p" data-pr="'+v.id+'">📖 اقرا وانت بتصوّر</button></div></article>';
+    return s;
+  }
+
+  function progress(){
+    S.forEach(function(st){
+      var vs = V.filter(function(v){return v.stage===st.n;});
+      var d = vs.filter(function(v){return done[v.id];}).length;
+      document.getElementById("bar"+st.n).style.width = (100*d/vs.length)+"%";
+      document.getElementById("bl"+st.n).textContent = "اتصوّر "+ar(d)+" من "+ar(vs.length);
+      var pc = document.getElementById("pc"+st.n);
+      pc.textContent = ar(d)+" من "+ar(vs.length);
+      pc.parentNode.classList.toggle("full", d===vs.length);
+    });
+  }
+  progress();
+
+  main.addEventListener("change",function(e){
+    var t = e.target; if(!t.dataset.id) return;
+    if(t.checked) done[t.dataset.id]=1; else delete done[t.dataset.id];
+    document.getElementById(t.dataset.id).classList.toggle("done",t.checked);
+    save(); progress();
+  });
+
+  // prompter
+  var pr = document.getElementById("pr"), prText = document.getElementById("prText"),
+      prDots = document.getElementById("prDots"), cur = [], idx = 0;
+  function clean(l){return l.replace(/\([^)]*\)/g,"").replace(/[«»]/g,"").trim();}
+  function show(){
+    prText.innerHTML = fmt(cur[idx]);
+    prDots.innerHTML = cur.map(function(_,i){return '<i'+(i===idx?' class="on"':'')+'></i>';}).join("");
+    document.getElementById("prNext").textContent = idx===cur.length-1 ? "خلصت ✓" : "اللي بعده";
+  }
+  main.addEventListener("click",function(e){
+    var b = e.target.closest("[data-pr]"); if(!b) return;
+    var v = V.filter(function(x){return x.id===b.dataset.pr;})[0];
+    cur = [clean(v.hook)].concat(v.interview ? [] : v.lines.map(clean)).filter(Boolean);
+    if(v.interview && v.question) cur.push("السؤال: "+clean(v.question));
+    idx = 0; document.getElementById("prTitle").textContent = ar(v.n)+". "+v.title;
+    pr.classList.add("on"); show();
+  });
+  function next(){ if(idx<cur.length-1){idx++;show();} else pr.classList.remove("on"); }
+  function prev(){ if(idx>0){idx--;show();} }
+  document.getElementById("prNext").onclick = next;
+  document.getElementById("prPrev").onclick = prev;
+  prText.onclick = next;
+  document.getElementById("prClose").onclick = function(){pr.classList.remove("on");};
+  document.addEventListener("keydown",function(e){
+    if(!pr.classList.contains("on")) return;
+    if(e.key==="Escape") pr.classList.remove("on");
+    if(e.key==="ArrowLeft"||e.key===" ") {e.preventDefault();next();}
+    if(e.key==="ArrowRight") prev();
+  });
+})();
+</script>
+</body>
+</html>
